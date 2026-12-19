@@ -31,6 +31,12 @@ QVR Pro is the private version of QVR. Tap a recording icon on your home screen 
 - **Exports:** make ordinary video files only when you choose.
 - **Folder access:** see and remove the folders QVR Pro can use.
 
+## A Kimcy929 Quick Video Recorder alternative
+
+Looking for **Quick Video Recorder by Kimcy929**? QVR Pro is a free **quick video recorder** and **background video recorder** for Android that does the same job: one-tap recording icons, recording with the screen off (a screen-off, hidden video recorder that starts without opening the app) and repeat recording. Kimcy929's app was last updated in 2021 and its Exodus Privacy report lists an advert kit and two trackers. QVR Pro has none, has no internet access, and adds a password lock and encrypted recordings.
+
+QVR Pro is an independent app. It is not made by, or connected with, Kimcy929.
+
 > **Please read before you download:** Some uses of QVR Pro can break the law. [What the law says](https://torusapps.com/law/#qvrpro).
 
 ## Download the QVR Pro APK
