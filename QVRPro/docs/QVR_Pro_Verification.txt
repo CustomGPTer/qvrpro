@@ -1,0 +1,43 @@
+QVR Pro 1.0.2 security verification
+
+Package uk.jj.qvrpro · Version code 3 · Android 10 and later
+Release signed with the original 1.0.0 and 1.0.1 certificate.
+
+Security changes
+1. Private share tokens enforce their ten-minute lifetime. Revocation removes
+   the capability and Android read grant. An expired token provides no fallback
+   to the unlocked app's playback key.
+2. Pending shared saves recheck private output policy. Recovery verifies the
+   staged original and removes the old pending destination before encryption.
+3. An interrupted or failed export attempts to remove the newly created
+   destination, keeps the original and reports refused cleanup.
+4. Delete and export batches are bound to their authorising unlock session.
+   Returning to the app with a new session cannot resume the old batch.
+5. Public recording status and notifications use generic messages. File names,
+   paths and provider errors are available in protected details and Recovery.
+6. Recordings, Recovery and Playback request secure windows with or without
+   a password. Playback also marks the video surface secure.
+7. Output-folder and shortcut-picker results wait for an authenticated screen.
+   An asynchronous image result is saved only in the session that processed it.
+8. Unused persistent folder grants are removed. A Settings screen shows retained
+   grants and lets the user revoke them deliberately.
+9. Anonymous and unauthorised MIME lookups return a generic content type.
+   Private names and sizes are returned only to an authorised caller.
+
+Reproduce host checks from this source
+  python3 scripts/test_host.py
+  ./gradlew assembleRelease
+  python3 scripts/test_quick_actions.py
+  python3 scripts/test_notification_entrypoints.py
+  python3 scripts/test_interface_assets.py
+  python3 scripts/test_pro_product.py
+  python3 scripts/validate_apk.py build-sdk/QVRPro.apk
+
+The host suite contains 1,294 assertions, including 845 format, seek and
+ciphertext-tamper assertions. The APK contains no Internet, location or broad
+storage permission. Its recording service and private recording provider are
+non-exported. It disables Android backup and cleartext networking.
+
+The isolated Android instrumentation is in validation/. Use a test emulator
+with no personal QVR data. See handover.txt for the verification status of the
+signed release and remaining physical-device checks.

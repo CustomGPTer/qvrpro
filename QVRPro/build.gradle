@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// QVR Pro – Copyright (C) 2026 Jonathan Jackson – torusapps.com
+// Forks must keep the torusapps.com credit. See NOTICE.
+plugins { id 'base' }
+
+if (providers.gradleProperty('androidStudio').isPresent()) {
+    tasks.register('assembleRelease') { dependsOn ':app:assembleRelease' }
+} else {
+    tasks.register('assembleRelease', Exec) {
+        group = 'build'
+        description = 'Build the release APK with the installed Android SDK tools.'
+        workingDir = rootDir
+        commandLine(providers.environmentVariable('QVR_PYTHON').orElse('python3').get(), 'scripts/build_sdk.py')
+        doLast {
+            boolean signed = providers.environmentVariable('QVR_KEYSTORE').isPresent() &&
+                    providers.environmentVariable('QVR_PASSWORD_FILE').isPresent()
+            copy {
+                from signed ? 'build-sdk/QVRPro.apk' : 'build-sdk/aligned.apk'
+                into layout.buildDirectory.dir('outputs/apk/release')
+                rename { signed ? 'app-release.apk' : 'app-release-unsigned.apk' }
+            }
+        }
+    }
+    tasks.named('assemble') { dependsOn 'assembleRelease' }
+    tasks.named('clean') { delete 'build-sdk' }
+}

@@ -15,6 +15,29 @@
 - **Nothing leaks out.** Screens with recordings are hidden from screenshots, screen recording and the recent-apps preview. Backup tools can't copy the app's data off the phone.
 - **Checked, not claimed.** No adverts, no trackers, no analytics, no location. The [X-ray on torusapps.com](https://torusapps.com/qvrpro/) lists every permission and gives QVR Pro a privacy score of 82.
 
+## Open source
+
+QVR Pro is free and open source under the [GNU GPL version 3](LICENSE), with the additional terms in [NOTICE](NOTICE). Anyone can read the code, check what it does and build it themselves.
+
+- **Source code:** the [`QVRPro/`](QVRPro/) folder.
+- **How it is secured:** [SECURITY.md](SECURITY.md) explains the encryption and what it protects against.
+- **Every release is checked:** the [Verify release](../../actions/workflows/verify.yml) workflow builds QVR Pro from this code and confirms the published APK matches it file for file (apart from its signature).
+- **Forks are welcome,** but they must keep the credit "Based on QVR Pro by Jonathan Jackson – torusapps.com" in their About screen, use their own name and icon, and stay under GPL-3.0.
+- **Questions and ideas:** [Torus Apps community](https://github.com/CustomGPTer/torus-community/discussions).
+
+### Build it yourself
+
+Linux or WSL, Python 3, JDK 21, Android SDK Platform 37.2 and Build Tools 37.0.0:
+
+```
+cd QVRPro
+export ANDROID_HOME=/path/to/android-sdk
+python3 scripts/build_sdk.py
+python3 ../.github/verify_apk.py QVRPro.apk build-sdk/aligned.apk
+```
+
+The last line compares your build with an APK downloaded from torusapps.com or the Releases page.
+
 ## About QVR Pro
 
 QVR Pro is the private version of QVR. Tap a recording icon on your home screen to start, and tap it again to stop and save. Finished recordings are encrypted inside the app, and a password lock keeps them to yourself. It installs as a separate app beside QVR and QVRLite, with its own settings and recordings.
@@ -65,6 +88,6 @@ Full details: [privacy policy](https://torusapps.com/qvrpro/privacy/) and [terms
 
 ---
 
-QVR Pro is developed by Jonathan Jackson and is one of the free Android apps at [Torus Apps](https://torusapps.com/), all with no adverts and no tracking. Questions: [hello@torusapps.com](mailto:hello@torusapps.com).
+QVR Pro is developed by Jonathan Jackson, is open source under GPL-3.0, and is one of the free Android apps at [Torus Apps](https://torusapps.com/), all with no adverts and no tracking. Questions: [hello@torusapps.com](mailto:hello@torusapps.com).
 
 If it's useful to you, you can [buy me a coffee](https://torusapps.com/coffee?from=github). Even one helps, and nothing is ever locked.

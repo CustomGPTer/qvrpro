@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="uk.jj.qvrpro.validation">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="37"/>
+    <application android:label="QVR Pro validation"/>
+    <instrumentation android:name="uk.jj.qvrpro.SmokeInstrumentation"
+        android:targetPackage="uk.jj.qvrpro" android:functionalTest="true"/>
+</manifest>
