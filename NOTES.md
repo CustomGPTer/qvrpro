@@ -1,8 +1,9 @@
-QVR Pro 1.0.8
+QVR Pro 1.0.9
 
-Fixed
-- Wording fixes in the new languages: the delete question, the export and delete progress line, the "options explained" count in Settings help, and the "no camera available" message now read correctly in German, Spanish, French, Portuguese, Russian and Hindi.
-- "Preparing video / photo / audio" and the lens types in the camera list (ultra-wide, telephoto, main) were still shown in English in every language, Chinese included. They are now translated.
+New
+- QVR Pro is now open source under the GNU GPL version 3. Anyone can read the code, check how recordings are encrypted and build it themselves: github.com/CustomGPTer/qvrpro
+- Settings > About has a new "Open source (GPL-3.0)" row that opens the source code and licence.
+- Each release is now checked automatically against the published source, file for file.
 
 Nothing else has changed. Install over your current QVR Pro to keep your settings and recordings.
 
