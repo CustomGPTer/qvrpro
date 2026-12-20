@@ -6,6 +6,15 @@
 
 <p align="center"><a href="https://torusapps.com/qvrpro/"><b>Download QVR Pro APK</b></a> &nbsp;·&nbsp; <a href="https://torusapps.com/apps/">All Torus apps</a> &nbsp;·&nbsp; <a href="https://torusapps.com/qvrpro/privacy/">Privacy policy</a></p>
 
+## Security and privacy at a glance
+
+- **No internet permission at all.** QVR Pro cannot send anything anywhere. There is no server, no account and no cloud.
+- **Encrypted recordings.** With the lock on, finished recordings are encrypted with AES-256 and kept in the app's private storage, not in your Gallery.
+- **Password lock.** 8 characters or more, with optional fingerprint or face unlock, auto-lock and Lock now. Each wrong password makes you wait longer before the next try.
+- **Records while locked.** Home-screen icons and widgets still start and stop recording, but nobody can watch, open settings or delete without the password.
+- **Nothing leaks out.** Screens with recordings are hidden from screenshots, screen recording and the recent-apps preview. Backup tools can't copy the app's data off the phone.
+- **Checked, not claimed.** No adverts, no trackers, no analytics, no location. The [X-ray on torusapps.com](https://torusapps.com/qvrpro/) lists every permission and gives QVR Pro a privacy score of 82.
+
 ## About QVR Pro
 
 QVR Pro is the private version of QVR. Tap a recording icon on your home screen to start, and tap it again to stop and save. Finished recordings are encrypted inside the app, and a password lock keeps them to yourself. It installs as a separate app beside QVR and QVRLite, with its own settings and recordings.
