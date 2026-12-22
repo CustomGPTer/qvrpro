@@ -1,4 +1,8 @@
-# QVR Pro 1.0.10
+# QVR Pro 1.0.11
+
+## Settings and About
+
+The About section credits “Developed by Jonathan Jackson ©” in every language. **More apps** on the main screen and in Settings opens [Torus Apps](https://torusapps.com) in your browser. **Check for updates** opens the [QVR Pro page](https://torusapps.com/qvrpro/). The app does not fetch a catalogue, check versions online or download updates. No internet permission is required.
 
 ## Home-screen widgets
 
@@ -20,7 +24,7 @@ every `%1$s` placeholder, then add the language tag and its own-language name to
 `Str.LANGUAGES` / `Str.LANGUAGE_NAMES` and the tag to `locales_config.xml`.
 
 
-QVR Pro is a separate Android app based on QVR Lite 1.0.1-beta1. Its application ID is `uk.jj.qvrpro`, version code is 11, minimum SDK is 29, and target SDK is 37. Each app has its own files and settings.
+QVR Pro is a separate Android app based on QVR Lite 1.0.1-beta1. Its application ID is `uk.jj.qvrpro`, version code is 12, minimum SDK is 29, and target SDK is 37. Each app has its own files and settings.
 
 ## Use
 

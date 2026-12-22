@@ -692,7 +692,7 @@
   <string name="working">काम हो रहा है…</string>
   <string name="wrong_password">गलत पासवर्ड</string>
   <string name="wrong_password_try_again_in">गलत पासवर्ड। %1$s बाद फिर कोशिश करें</string>
-  <string name="you_have_browse_torus_apps_releases">आपके पास संस्करण %1$s है। Torus Apps पर संस्करण देखें</string>
+  <string name="installed_version_open_qvr_pro_page">वर्शन %1$s · QVR Pro का पेज खोलें</string>
   <string name="your_launcher_could_not_add_this">आपका लॉन्चर यह विजेट नहीं जोड़ सका।</string>
   <string name="your_launcher_could_not_add_this_2">आपका लॉन्चर यह शॉर्टकट नहीं जोड़ सका।</string>
   <string name="your_launcher_declined_the_request_to">आपके लॉन्चर ने विजेट जोड़ने का अनुरोध अस्वीकार किया।</string>

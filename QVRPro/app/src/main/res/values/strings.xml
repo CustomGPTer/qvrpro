@@ -113,6 +113,7 @@
   <string name="change_password">Change password</string>
   <string name="changes_the_filename_only_not_the">%1$s · changes the filename only, not the video format or security</string>
   <string name="channel_s">" channel(s)\n"</string>
+  <string name="developer_credit" translatable="false">Developed by Jonathan Jackson ©</string>
   <string name="check_for_updates">Check for updates</string>
   <string name="check_save">Check save</string>
   <string name="choose_a_capture_mode_first">Choose a capture mode first</string>
@@ -700,7 +701,7 @@
   <string name="working">Working…</string>
   <string name="wrong_password">Wrong password</string>
   <string name="wrong_password_try_again_in">Wrong password. Try again in %1$s</string>
-  <string name="you_have_browse_torus_apps_releases">You have %1$s. Browse Torus Apps releases</string>
+  <string name="installed_version_open_qvr_pro_page">Version %1$s · Open the QVR Pro page</string>
   <string name="your_launcher_could_not_add_this">Your launcher could not add this widget.</string>
   <string name="your_launcher_could_not_add_this_2">Your launcher could not add this shortcut.</string>
   <string name="your_launcher_declined_the_request_to">Your launcher declined the request to add the widget.</string>

@@ -859,17 +859,18 @@ public final class SettingsActivity extends ProtectedActivity {
                 "system"));
     row("theme", Str.t(R.string.language), Str.languageLabel(Str.language()), this::chooseLanguage);
     section(Str.t(R.string.about_qvr_pro), true);
+    note(Str.t(R.string.developer_credit));
     row("eye", Str.t(R.string.website), "Torus Apps", () -> link(Torus.HOME));
     row(
         "bell",
         Str.t(R.string.check_for_updates),
-        Str.f(R.string.you_have_browse_torus_apps_releases, Torus.friendlyVersion(this)),
-        () -> link(Torus.UPDATES));
+        Str.f(R.string.installed_version_open_qvr_pro_page, Torus.friendlyVersion(this)),
+        () -> link(Torus.APP_PAGE));
     row("folder", Str.t(R.string.more_apps), Str.t(R.string.every_app_on_torusapps_com), () -> link(Torus.HOME));
     row("shield", Str.t(R.string.privacy_policy), "torusapps.com/privacy", () -> link(Torus.PRIVACY));
     row("text", Str.t(R.string.email), Torus.EMAIL, () -> link("mailto:" + Torus.EMAIL));
     row("text", Str.t(R.string.open_source_gpl), Str.t(R.string.view_source_and_licence), () -> link(Torus.SOURCE));
-    note("QVR Pro " + Torus.friendlyVersion(this) + "\n" + Torus.COPYRIGHT + "\n" + Torus.CREDIT);
+    note("QVR Pro " + Torus.friendlyVersion(this) + "\n" + Torus.CREDIT);
     section(Str.t(R.string.help_every_setting_explained), true);
     note(Str.t(R.string.tap_a_section_for_what_each));
     for (int group = 0; group < SettingsHelp.GROUPS.length; group++) {

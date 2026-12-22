@@ -692,7 +692,7 @@
   <string name="working">Procesando…</string>
   <string name="wrong_password">Contraseña incorrecta</string>
   <string name="wrong_password_try_again_in">Contraseña incorrecta. Vuelve a intentarlo en %1$s</string>
-  <string name="you_have_browse_torus_apps_releases">Tienes la versión %1$s. Explora las versiones en Torus Apps</string>
+  <string name="installed_version_open_qvr_pro_page">Versión %1$s · Abrir la página de QVR Pro</string>
   <string name="your_launcher_could_not_add_this">Tu launcher no pudo añadir este widget.</string>
   <string name="your_launcher_could_not_add_this_2">Tu launcher no pudo añadir este acceso directo.</string>
   <string name="your_launcher_declined_the_request_to">Tu launcher rechazó la solicitud de añadir el widget.</string>

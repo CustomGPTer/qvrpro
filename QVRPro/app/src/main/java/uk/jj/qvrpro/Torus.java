@@ -17,13 +17,12 @@ import android.widget.Toast;
 /** TorusApps.com links and the animated opening screen. The app itself never goes online. */
 public final class Torus {
   public static final String SLUG = "qvrpro";
-  public static final String UPDATES = "https://torusapps.com/updates/";
-  public static final String HOME = "https://torusapps.com/";
+  public static final String HOME = "https://torusapps.com";
+  public static final String APP_PAGE = HOME + "/" + SLUG + "/";
   public static final String PRIVACY = "https://torusapps.com/privacy/";
   public static final String EMAIL = "hello@torusapps.com";
-  public static final String COPYRIGHT = "© 2026 Jonathan Jackson";
   public static final String SOURCE = "https://github.com/CustomGPTer/qvrpro";
-  public static final String CREDIT = "QVR Pro by Jonathan Jackson – torusapps.com. Free software under GPL-3.0.";
+  public static final String CREDIT = "Based on QVR Pro by Jonathan Jackson – torusapps.com";
 
   private Torus() {}
 

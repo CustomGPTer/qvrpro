@@ -21,8 +21,8 @@ android_merged_assets=$PWD/assets
 PROPS
 javac -proc:none -encoding UTF-8 -d "$out" \
   -cp "$d/classes.jar:$WIDGET_TEST_CP:$ANDROID_HOME/platforms/android-37.2/android.jar" \
-  validation/robolectric/WidgetTest.java
+  validation/robolectric/WidgetTest.java validation/robolectric/AboutTest.java
 java -Djava.awt.headless=true -Dcapture="$out/frames" -Drobolectric.offline=true \
   -Drobolectric.dependency.dir="$ROBOLECTRIC_SDK_DIR" \
   -cp "$out:$d/classes.jar:$WIDGET_TEST_CP:$ROBOLECTRIC_SDK_DIR/android-all-instrumented-15-robolectric-12650502-i7.jar" \
-  org.junit.runner.JUnitCore uk.jj.qvrpro.WidgetTest
+  org.junit.runner.JUnitCore uk.jj.qvrpro.WidgetTest uk.jj.qvrpro.AboutTest

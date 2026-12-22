@@ -692,7 +692,7 @@
   <string name="working">Wird verarbeitet…</string>
   <string name="wrong_password">Falsches Passwort</string>
   <string name="wrong_password_try_again_in">Falsches Passwort. Versuche es in %1$s erneut</string>
-  <string name="you_have_browse_torus_apps_releases">Du hast Version %1$s. Versionen in Torus Apps ansehen</string>
+  <string name="installed_version_open_qvr_pro_page">Version %1$s · QVR Pro-Seite öffnen</string>
   <string name="your_launcher_could_not_add_this">Dein Launcher konnte dieses Widget nicht hinzufügen.</string>
   <string name="your_launcher_could_not_add_this_2">Dein Launcher konnte diese Verknüpfung nicht hinzufügen.</string>
   <string name="your_launcher_declined_the_request_to">Dein Launcher hat das Hinzufügen des Widgets abgelehnt.</string>
