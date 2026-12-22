@@ -15,7 +15,7 @@ def run(*args):subprocess.run([str(x) for x in args],check=True,cwd=root)
 ET.register_namespace('android','http://schemas.android.com/apk/res/android')
 manifest=ET.parse(root/'app/src/main/AndroidManifest.xml');manifest.getroot().set('package','uk.jj.qvrpro');manifest.write(out/'AndroidManifest.xml',encoding='utf-8',xml_declaration=True)
 run(bt/'aapt2','compile','--dir',root/'app/src/main/res','-o',out/'resources.zip')
-run(bt/'aapt2','link','-o',out/'resources.apk','--manifest',out/'AndroidManifest.xml','-I',platform,'--java',out/'generated','--min-sdk-version','29','--target-sdk-version','37','--version-code','10','--version-name','1.0.9',out/'resources.zip')
+run(bt/'aapt2','link','-o',out/'resources.apk','--manifest',out/'AndroidManifest.xml','-I',platform,'--java',out/'generated','--min-sdk-version','29','--target-sdk-version','37','--version-code','11','--version-name','1.0.10',out/'resources.zip')
 sources=list((root/'app/src/main/java').rglob('*.java'))+list((out/'generated').rglob('*.java'))
 classes=out/'classes';shutil.rmtree(classes,ignore_errors=True);classes.mkdir()
 if ecj:
@@ -32,7 +32,7 @@ run(bt/'zipalign','-f','-P','16','4',out/'unsigned.apk',out/'aligned.apk')
 key=os.environ.get('QVR_KEYSTORE');password_file=os.environ.get('QVR_PASSWORD_FILE')
 if key and password_file:
  apk=out/'QVRPro.apk'
- run('java','-jar',bt/'lib/apksigner.jar','sign','--ks',key,'--ks-key-alias',os.environ.get('QVR_KEY_ALIAS','qvr-modern'),'--ks-pass','file:'+password_file,'--v1-signing-enabled','true','--v2-signing-enabled','true','--v3-signing-enabled','true','--out',apk,out/'aligned.apk')
+ run('java','-jar',bt/'lib/apksigner.jar','sign','--ks',key,'--ks-key-alias',os.environ.get('QVR_KEY_ALIAS','qvrpro-release'),'--ks-pass','file:'+password_file,'--v1-signing-enabled','true','--v2-signing-enabled','true','--v3-signing-enabled','true','--v4-signing-enabled','false','--out',apk,out/'aligned.apk')
  run('java','-jar',bt/'lib/apksigner.jar','verify','--verbose','--print-certs','--min-sdk-version','23',apk)
  run(bt/'zipalign','-c','-P','16','-v','4',apk)
  print('APK:',apk);print('SHA-256:',hashlib.sha256(apk.read_bytes()).hexdigest())

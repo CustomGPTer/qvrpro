@@ -1,6 +1,10 @@
-# QVR Pro 1.0.9
+# QVR Pro 1.0.10
 
-## Languages (from this version)
+## Home-screen widgets
+
+The caption keeps your chosen name during start-up, recording, pause, saving and errors. The stop badge still marks the active widget. An amber exclamation mark means a start or save needs attention. Open QVR Pro to check the details. Screen readers announce the name, current status and action. Updating refreshes existing widgets.
+
+## Languages
 
 All on-screen text is in `app/src/main/res/values/strings.xml` (English), with
 translations in `values-zh-rCN` (Simplified Chinese), `values-de` (German),
@@ -16,7 +20,7 @@ every `%1$s` placeholder, then add the language tag and its own-language name to
 `Str.LANGUAGES` / `Str.LANGUAGE_NAMES` and the tag to `locales_config.xml`.
 
 
-QVR Pro is a separate Android app based on QVR Lite 1.0.1-beta1. Its application ID is `uk.jj.qvrpro`, version code is 10, minimum SDK is 29, and target SDK is 37. Each app has its own files and settings.
+QVR Pro is a separate Android app based on QVR Lite 1.0.1-beta1. Its application ID is `uk.jj.qvrpro`, version code is 11, minimum SDK is 29, and target SDK is 37. Each app has its own files and settings.
 
 ## Use
 

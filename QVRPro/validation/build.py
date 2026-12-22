@@ -15,4 +15,4 @@ run('java','-cp',bt/'lib/d8.jar','com.android.tools.r8.D8','--min-api','29','--l
 shutil.copyfile(b/'resource.apk',b/'unsigned.apk')
 with zipfile.ZipFile(b/'unsigned.apk','a') as z:z.write(b/'classes.dex','classes.dex')
 run(bt/'zipalign','-f','4',b/'unsigned.apk',b/'aligned.apk')
-run('java','-jar',bt/'lib/apksigner.jar','sign','--ks',os.environ['QVR_KEYSTORE'],'--ks-key-alias',os.environ.get('QVR_KEY_ALIAS','qvrpro-release'),'--ks-pass','file:'+os.environ['QVR_PASSWORD_FILE'],'--out',b/'validation.apk',b/'aligned.apk')
+run('java','-jar',bt/'lib/apksigner.jar','sign','--ks',os.environ['QVR_KEYSTORE'],'--ks-key-alias',os.environ.get('QVR_KEY_ALIAS','qvrpro-release'),'--ks-pass','file:'+os.environ['QVR_PASSWORD_FILE'],'--v1-signing-enabled','true','--v2-signing-enabled','true','--v3-signing-enabled','true','--v4-signing-enabled','false','--out',b/'validation.apk',b/'aligned.apk')

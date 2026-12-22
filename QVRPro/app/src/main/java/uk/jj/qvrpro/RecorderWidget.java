@@ -51,29 +51,40 @@ public final class RecorderWidget extends AppWidgetProvider {
     }
 
     Bitmap b = IconStore.bitmap(c, icon);
-    boolean active = !type.equals("open") && RecordingService.ownsPreset(preset);
-    boolean othersBusy = !type.equals("open") && RecordingService.busy && !active;
-    String state = type.equals("open") ? "" : active ? RecordingService.widgetPhase
-        : AppSettings.prefs(c).getString("failed_preset", "").equals(preset) ? AppSettings.prefs(c).getString("failed_phase", "Check save") : "";
-    if (active) {
+    boolean opensApp = type.equals("open");
+    boolean active = !opensApp && RecordingService.ownsPreset(preset);
+    boolean othersBusy = !opensApp && RecordingService.busy && !active;
+    SharedPreferences prefs = AppSettings.prefs(c);
+    boolean failed = !opensApp && !active && preset.equals(prefs.getString("failed_preset", ""));
+    String state = active ? RecordingService.widgetPhase
+        : failed ? prefs.getString("failed_phase", "Check save") : "";
+    if (active || failed) {
       Canvas canvas = new Canvas(b);
       Paint p = new Paint(3);
-      p.setColor(RecordingService.recording ? 0xffe64452 : 0xffaa6800);
+      p.setColor(active && RecordingService.recording ? 0xffe64452 : 0xffaa6800);
       float unit = IconStore.BITMAP_SIZE / 192f;
       canvas.drawCircle(157 * unit, 35 * unit, 27 * unit, p);
       p.setColor(Color.WHITE);
-      canvas.drawRect(147 * unit, 25 * unit, 167 * unit, 45 * unit, p);
+      if (active) {
+        canvas.drawRect(147 * unit, 25 * unit, 167 * unit, 45 * unit, p);
+      } else {
+        // Keep a failed start or save visible even when notifications are off.
+        canvas.drawRoundRect(153 * unit, 17 * unit, 161 * unit, 39 * unit, 4 * unit, 4 * unit, p);
+        canvas.drawCircle(157 * unit, 48 * unit, 4.5f * unit, p);
+      }
     }
     v.setImageViewBitmap(R.id.widget_icon, b);
+    // The caption identifies the preset through every recording and error state.
     String label = icon.optString("name", IconStore.defaultName(preset));
-    v.setTextViewText(R.id.widget_label, state.isEmpty() ? label : RecordingService.phaseLabel(state));
-    v.setContentDescription(
-        R.id.widget_icon,
-        label + (state.isEmpty() ? "" : " · " + RecordingService.phaseLabel(state)) + (active ? Str.t(R.string.tap_to_stop_and_save)
-            : othersBusy ? Str.t(R.string.another_shortcut_is_recording) : Str.t(R.string.tap_to_start)));
+    v.setTextViewText(R.id.widget_label, label);
+    String action = opensApp ? " · " + Str.t(R.string.open_qvr_pro)
+        : active ? Str.t(R.string.tap_to_stop_and_save)
+        : othersBusy ? Str.t(R.string.another_shortcut_is_recording) : Str.t(R.string.tap_to_start);
+    v.setContentDescription(R.id.widget_icon,
+        label + (state.isEmpty() ? "" : " · " + RecordingService.phaseLabel(state)) + action);
     Intent i;
     PendingIntent click;
-    if (type.equals("open")) {
+    if (opensApp) {
       i = new Intent(c, MainActivity.class);
       click =
           PendingIntent.getActivity(
