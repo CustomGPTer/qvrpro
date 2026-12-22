@@ -1,8 +1,8 @@
-QVR Pro 1.0.10
+QVR Pro 1.0.11
 
-- Home-screen widgets always show the name you gave them, instead of changing to a status while recording, saving or after a problem.
-- An amber exclamation mark on the widget shows when a start or save needs your attention.
-- Screen readers read out the widget's name, status and what tapping it does, in all eight languages.
+- Check for updates in Settings shows the version you have and opens the QVR Pro page on torusapps.com.
+- More apps opens torusapps.com in your browser, from the main screen and from Settings.
+- Settings > About credits the developer in all eight languages.
 
 Install over your current QVR Pro to keep your settings and recordings.
 
